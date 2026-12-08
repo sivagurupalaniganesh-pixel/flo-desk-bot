@@ -1,0 +1,180 @@
+{
+ "today": {
+  "orders": 7,
+  "value": 6196,
+  "by_channel": {
+   "shopify": {
+    "orders": 4,
+    "value": 4648
+   },
+   "amazon": {
+    "orders": 2,
+    "value": 899
+   },
+   "flipkart": {
+    "orders": 1,
+    "value": 649
+   }
+  }
+ },
+ "yesterday": {
+  "orders": 4,
+  "value": 4000,
+  "by_channel": {
+   "shopify": {
+    "orders": 1,
+    "value": 1000
+   },
+   "amazon": {
+    "orders": 1,
+    "value": 2000
+   },
+   "flipkart": {
+    "orders": 2,
+    "value": 1000
+   }
+  }
+ },
+ "yesterday_so_far": {
+  "orders": 2,
+  "value": 2700
+ },
+ "ok": true,
+ "as_of": "2026-12-08T10:30:00.123456+00:00",
+ "day": "2026-12-08",
+ "last5": [
+  {
+   "id": 108,
+   "ref": "408-7654321-0000123",
+   "channel": "amazon",
+   "order_date": "2026-12-08T10:20:00+00:00",
+   "value": 0,
+   "cod": false
+  },
+  {
+   "id": 115,
+   "ref": "#1046",
+   "channel": "shopify",
+   "order_date": "2026-12-08T10:12:00+00:00",
+   "value": 349.5,
+   "cod": false
+  },
+  {
+   "id": 106,
+   "ref": "#1045",
+   "channel": "shopify",
+   "order_date": "2026-12-08T10:12:00+00:00",
+   "value": 2499,
+   "cod": true
+  },
+  {
+   "id": 103,
+   "ref": "OD123456789012345",
+   "channel": "flipkart",
+   "order_date": "2026-12-08T09:45:00+00:00",
+   "value": 649,
+   "cod": true
+  },
+  {
+   "id": 102,
+   "ref": "408-1234567-9876543",
+   "channel": "amazon",
+   "order_date": "2026-12-08T05:00:00+00:00",
+   "value": 899,
+   "cod": false
+  }
+ ],
+ "new": [
+  {
+   "id": 112,
+   "ref": "OD99",
+   "channel": "flipkart",
+   "order_date": "2026-12-07T10:30:00+00:00",
+   "value": 700,
+   "cod": false,
+   "created_at": "2026-12-07T10:30:20+00:00"
+  },
+  {
+   "id": 113,
+   "ref": "OD100",
+   "channel": "flipkart",
+   "order_date": "2026-12-07T10:31:00+00:00",
+   "value": 300,
+   "cod": true,
+   "created_at": "2026-12-07T10:31:30+00:00"
+  },
+  {
+   "id": 110,
+   "ref": "#1038",
+   "channel": "shopify",
+   "order_date": "2026-12-07T18:29:59+00:00",
+   "value": 1000,
+   "cod": false,
+   "created_at": "2026-12-07T18:30:01+00:00"
+  },
+  {
+   "id": 109,
+   "ref": "#1039",
+   "channel": "shopify",
+   "order_date": "2026-12-07T18:30:00+00:00",
+   "value": 500,
+   "cod": false,
+   "created_at": "2026-12-07T18:30:02+00:00"
+  },
+  {
+   "id": 101,
+   "ref": "#1042",
+   "channel": "shopify",
+   "order_date": "2026-12-08T03:00:00+00:00",
+   "value": 1299,
+   "cod": false,
+   "created_at": "2026-12-08T03:00:05+00:00"
+  },
+  {
+   "id": 102,
+   "ref": "408-1234567-9876543",
+   "channel": "amazon",
+   "order_date": "2026-12-08T05:00:00+00:00",
+   "value": 899,
+   "cod": false,
+   "created_at": "2026-12-08T05:02:00+00:00"
+  },
+  {
+   "id": 103,
+   "ref": "OD123456789012345",
+   "channel": "flipkart",
+   "order_date": "2026-12-08T09:45:00+00:00",
+   "value": 649,
+   "cod": true,
+   "created_at": "2026-12-08T09:46:00+00:00"
+  },
+  {
+   "id": 106,
+   "ref": "#1045",
+   "channel": "shopify",
+   "order_date": "2026-12-08T10:12:00+00:00",
+   "value": 2499,
+   "cod": true,
+   "created_at": "2026-12-08T10:12:30+00:00"
+  },
+  {
+   "id": 115,
+   "ref": "#1046",
+   "channel": "shopify",
+   "order_date": "2026-12-08T10:12:00+00:00",
+   "value": 349.5,
+   "cod": false,
+   "created_at": "2026-12-08T10:13:00+00:00"
+  },
+  {
+   "id": 108,
+   "ref": "408-7654321-0000123",
+   "channel": "amazon",
+   "order_date": "2026-12-08T10:20:00+00:00",
+   "value": 0,
+   "cod": false,
+   "created_at": "2026-12-08T10:20:10+00:00"
+  }
+ ],
+ "more": false
+}

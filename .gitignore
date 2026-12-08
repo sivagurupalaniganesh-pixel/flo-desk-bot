@@ -2,3 +2,8 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+# local reference copies of the desk bot as it was in Cflow (never committed)
+.seed/
+.dev.vars
+.wrangler/
+dist/

@@ -1,0 +1,153 @@
+{
+ "totals": [
+  {
+   "org_id": "org-a",
+   "channel": "amazon",
+   "today_orders": 2,
+   "today_value": "899",
+   "y_orders": 1,
+   "y_value": "2000",
+   "ysf_orders": 1,
+   "ysf_value": "2000",
+   "day": "2026-12-08",
+   "as_of": "2026-12-08T10:30:00.123456+00:00"
+  },
+  {
+   "org_id": "org-a",
+   "channel": "flipkart",
+   "today_orders": 1,
+   "today_value": "649",
+   "y_orders": 2,
+   "y_value": "1000",
+   "ysf_orders": 1,
+   "ysf_value": "700",
+   "day": "2026-12-08",
+   "as_of": "2026-12-08T10:30:00.123456+00:00"
+  },
+  {
+   "org_id": "org-a",
+   "channel": "shopify",
+   "today_orders": 4,
+   "today_value": "4648",
+   "y_orders": 1,
+   "y_value": "1000",
+   "ysf_orders": 0,
+   "ysf_value": "0",
+   "day": "2026-12-08",
+   "as_of": "2026-12-08T10:30:00.123456+00:00"
+  },
+  {
+   "org_id": "org-b",
+   "channel": "shopify",
+   "today_orders": 9,
+   "today_value": "9999",
+   "y_orders": 9,
+   "y_value": "9999",
+   "ysf_orders": 9,
+   "ysf_value": "9999",
+   "day": "2026-12-08",
+   "as_of": "2026-12-08T10:30:00.123456+00:00"
+  }
+ ],
+ "recent": [
+  {
+   "org_id": "org-a",
+   "id": 108,
+   "order_ref": "0123",
+   "channel": "amazon",
+   "order_date": "2026-12-08T10:20:00+00:00",
+   "order_value": 0,
+   "payment_method": "prepaid"
+  },
+  {
+   "org_id": "org-a",
+   "id": 115,
+   "order_ref": "1046",
+   "channel": "shopify",
+   "order_date": "2026-12-08T10:12:00+00:00",
+   "order_value": 349.5,
+   "payment_method": "upi"
+  },
+  {
+   "org_id": "org-a",
+   "id": 106,
+   "order_ref": "1045",
+   "channel": "shopify",
+   "order_date": "2026-12-08T10:12:00+00:00",
+   "order_value": 2499,
+   "payment_method": "cod"
+  },
+  {
+   "org_id": "org-a",
+   "id": 103,
+   "order_ref": "2345",
+   "channel": "flipkart",
+   "order_date": "2026-12-08T09:45:00+00:00",
+   "order_value": 649,
+   "payment_method": "COD"
+  },
+  {
+   "org_id": "org-a",
+   "id": 102,
+   "order_ref": "6543",
+   "channel": "amazon",
+   "order_date": "2026-12-08T05:00:00+00:00",
+   "order_value": 899,
+   "payment_method": null
+  },
+  {
+   "org_id": "org-a",
+   "id": 101,
+   "order_ref": "1042",
+   "channel": "shopify",
+   "order_date": "2026-12-08T03:00:00+00:00",
+   "order_value": 1299,
+   "payment_method": "prepaid"
+  },
+  {
+   "org_id": "org-a",
+   "id": 109,
+   "order_ref": "1039",
+   "channel": "shopify",
+   "order_date": "2026-12-07T18:30:00+00:00",
+   "order_value": 500,
+   "payment_method": "prepaid"
+  },
+  {
+   "org_id": "org-a",
+   "id": 110,
+   "order_ref": "1038",
+   "channel": "shopify",
+   "order_date": "2026-12-07T18:29:59+00:00",
+   "order_value": 1000,
+   "payment_method": "prepaid"
+  },
+  {
+   "org_id": "org-a",
+   "id": 113,
+   "order_ref": "D100",
+   "channel": "flipkart",
+   "order_date": "2026-12-07T10:31:00+00:00",
+   "order_value": 300,
+   "payment_method": "cod"
+  },
+  {
+   "org_id": "org-a",
+   "id": 112,
+   "order_ref": "OD99",
+   "channel": "flipkart",
+   "order_date": "2026-12-07T10:30:00+00:00",
+   "order_value": 700,
+   "payment_method": "prepaid"
+  },
+  {
+   "org_id": "org-b",
+   "id": 900,
+   "order_ref": "9999",
+   "channel": "amazon",
+   "order_date": "2026-12-08T10:29:00+00:00",
+   "order_value": 9999,
+   "payment_method": "prepaid"
+  }
+ ]
+}
