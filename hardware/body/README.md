@@ -44,8 +44,9 @@ flock adhesive and sift on nylon flock in the same colour.
 
 ## Buy: everything, in one go
 
-Flo has one button: mute, on the back (a tactile switch under the printed
-cap). Everything else is touch on the face, so there are no other buttons.
+Nothing needs soldering: every joint plugs in, screws down or clamps in a lever
+connector. Flo has one button, mute, on the back: a printed plunger that presses
+the board's own BOOT button. Everything else is touch on the face.
 
 **Main parts**
 
@@ -56,37 +57,67 @@ cap). Everything else is touch on the face, so there are no other buttons.
 | Servo adapter | Waveshare **Bus Servo Adapter (A)**, 42 × 33 mm (not the ESP32 servo driver) | ThinkRobotics | ₹500 |
 | Presence radar | Hi-Link **HLK-LD2410C** | Robosap | ₹365 + GST |
 
-**Small parts.** One cart at Robu.in; Amazon.in for anything out of stock.
+**Small parts**
 
-| Part | How many | For | About |
+| Part | How many | For | Shop, price seen |
 |---|---|---|---|
-| USB-C power adapter, 5.1 V 3 A (the official Raspberry Pi 4 15.3 W supply) | 1 | Power; two servos can draw 2.4 A together | ₹800 |
-| USB-C socket board **with 5.1 kΩ resistors** (without them a USB-C adapter gives no power) | 2 (1 spare) | Power in, at the back | ₹100 |
-| Capacitor, 1,000 µF 16 V | 2 | Keeps the 5 V steady at the servos and the light | ₹30 |
-| Speaker, 40 mm, 4 Ω 3 W (the common kind, about 20 mm deep) | 1 | Flo's voice | ₹250 |
-| MX1.25 2-pin cable | 1 pack | Speaker to the board | ₹80 |
-| WS2812B light strip, 5 V, 60 LEDs/m, 10 mm wide, not waterproof | 1 m (35 cm used) | Glow under the base | ₹550 |
-| SN74AHCT125N chip (DIP-14) | 1 | Lifts the board's 3.3 V light signal to 5 V | ₹80 |
-| Resistor, 330 Ω | 2 | In the light's signal wire | ₹10 |
-| Small perfboard, 5 × 7 cm | 1 | Holds the chip and the 5 V joints | ₹40 |
-| Tactile switch, 12 × 12 × 7.3 mm | 5 (1 used) | Mute button | ₹40 |
-| Jumper wires, female to female, 30 cm | 1 strip of 40 | Board, radar, servo adapter | ₹120 |
-| Silicone wire, 28 AWG, or a 10-core flexible cable | 1 m | From the base up into the head | ₹150 |
-| Heat-shrink tube set | 1 | Covers the joints | ₹120 |
-| Neodymium magnets, 6 × 3 mm | 10 (6 used) | Hold the upper body on the cup | ₹250 |
-| Self-tapping screws: M2 × 6 (11), M2 × 8 (4), M2.5 × 8 (2), M3 × 16 (4) | 1 kit, plus M3 × 16 if the kit stops at 12 mm | | ₹400 |
-| Steel dowel pin, 3 × 10 mm | 1 (a small pack) | The tilt's other side turns on it | ₹150 |
-| Self-adhesive rubber feet, 10 × 3 mm | 4 | Under the plinth | ₹80 |
-| Stick-on wheel weights or steel washers | about 200 g | Inside the donut, so Flo never tips | ₹150 |
-| Super glue and hot-glue sticks | | Magnets; seals the speaker | ₹100 |
+| USB-C power adapter, 5.1 V 3 A (the official Raspberry Pi 4 15.3 W supply) | 1 | Power; two servos can draw 2.4 A together | Robu, about ₹800 |
+| [USB-C to screw-terminal adapter with LED](https://www.amazon.in/Terminal-Adapter-Indicator-Connector-Electronics/dp/B0H1JB6XG3) (CCTL 05, pack of 3) | 1 pack | Power in, at the back | Amazon.in |
+| [Adafruit Pixel Shifter (6066)](https://www.fabtolab.com/adafruit-6066-pixel-shifter-addressable-leds): screw terminals, 25.5 × 15 mm | 1 | Lifts the board's 3.3 V light signal to 5 V | Fab.to.Lab, ₹540 |
+| [WAGO 221-415](https://robu.in/product/wago-221-415-5-conductor-lever-connector/) lever connector, 5 ways | 4 | The 5 V and GND hub | Robu, ₹99 each |
+| [Capacitor, 1,000 µF 16 V](https://robu.in/product/eky-160ell102mj16s-chemi-con-1000uf-16v-%C2%B120-plugin/) (Chemi-Con EKY-160ELL102MJ16S) | 2 (1 spare) | Keeps the 5 V steady; its legs clamp in the hub | Robu, ₹24 |
+| [Speaker: 2030 Cavity Speaker Type B](https://evelta.com/2030-cavity-speaker-type-b-8-2w-high-quality-sound/), 8 Ω 2 W, 30 × 20 × 6.8 mm, 2-pin 1.25 mm plug | 1 | Flo's voice: sealed box built in, plugs straight into the board | Evelta, ₹153 |
+| [WS2812B light strip](https://www.electronicscomp.com/1m-ws2812b-5v-addressable-rgb-non-waterproof-led-strip-light-60leds-per-meter), 5 V, 60 LEDs/m, not waterproof | 1 m (35 cm used) | Glow under the base | ElectronicsComp, ₹620 |
+| JST-SM 3-pin pigtail, [female](https://quartzcomponents.com/products/jst-sm-3-pin-2517-2518-connector-male-female-1-pair) and [male](https://quartzcomponents.com/products/jst-sm-3-pin-connector-male) (strips vary) | 2 of each | Plugs into the strip; its bare leads go to the hub and the shifter | Quartz Components, ₹7 each |
+| [Jumper wires, female to female, 30 cm](https://www.electronicscomp.com/tools-connectors/wires-cables/dupont-jumper-cable/female-to-female-dupont-line-40-pin-30cm) | 1 strip of 40 | Board to radar and servo adapter | ElectronicsComp, ₹58 + GST |
+| [Jumper wires, male to female, 30 cm, 24 AWG](https://www.amazon.in/REES52-Solderless-Multicolored-Compatible-Electronic/dp/B0DR94YL1Q) (REES52) | 1 strip of 40 | Cut, their bare ends clamp in the hub | Amazon.in |
+| Stranded wire, 22 AWG, red and black | 1 m each | USB-C adapter to the hub, hub to the servo adapter | Robu, about ₹60 |
+| Neodymium magnets, 6 × 3 mm | 10 (6 used) | Hold the upper body on the cup | about ₹250 |
+| Self-tapping screws: M2 × 6 (11), M2 × 8 (4), M2.5 × 8 (2), M3 × 16 (4) | 1 kit, plus M3 × 16 if the kit stops at 12 mm | | about ₹400 |
+| Steel dowel pin, 3 × 10 mm | 1 (a small pack) | The tilt's other side turns on it | about ₹150 |
+| Self-adhesive rubber feet, 10 × 3 mm | 4 | Under the plinth | about ₹80 |
+| Stick-on wheel weights or steel washers | about 200 g | Inside the donut, so Flo never tips | about ₹150 |
+| Super glue and hot-glue sticks | | Magnets; holds the boards in place | about ₹100 |
 
-**Print:** the 9 files in `out/`, at a print shop. Print after the parts
-arrive and are measured (below).
+Prices are from search results (the shop pages could not be opened from here), and some are
+months old: check them in the cart.
 
-**Tools,** if you don't have them: a soldering iron with solder, small
-screwdrivers, a glue gun, and a USB-C data cable for your computer.
+**Print:** the 9 files in `out/`, at a print shop, after the parts arrive and are
+measured (below) and the body is redrawn for these parts (see "Not done yet").
 
-Altogether about ₹15,000–17,500 with printing.
+**Tools,** if you don't have them: small screwdrivers, a wire stripper, a glue gun,
+and a USB-C data cable for your computer. No soldering iron.
+
+Altogether about ₹16,000–18,000 with printing.
+
+**When the parts arrive, check three things:**
+
+- The board's 8-pin header (H2) has pins. If it is only holes, those pins are the
+  one joint that needs soldering; an electronics repair shop does it in minutes.
+- The speaker's plug fits the board's speaker socket. The speaker's listing calls
+  it "PH1.25", the board's "MX1.25": both are 1.25 mm, 2 pins.
+- The USB-C adapter's LED lights with the Pi supply plugged in. If it stays dark,
+  the adapter lacks the resistors that supply needs: use a 5 V 3 A barrel-plug
+  supply and a screw-terminal DC jack instead.
+
+## Wiring, no solder
+
+Two WAGO connectors joined by a short wire make the 5 V rail; the other two make
+GND. Strip each wire 11 mm, lift the lever, push the wire in, close the lever.
+
+| From | To | With |
+|---|---|---|
+| USB-C adapter, + and − | 5 V and GND | 22 AWG wire |
+| 5 V and GND | Servo adapter's screw terminal | 22 AWG wire |
+| 5 V and GND | Capacitor: the striped leg to GND | Its own legs, at least 12 mm |
+| 5 V and GND | Light strip | JST-SM pigtail; its data lead goes to the shifter's output |
+| 5 V and GND | Shifter's power terminals, radar's VCC and GND, board's 5V and GND | Male-to-female jumpers, male end cut off; the board's go up the post |
+| Board's light pin | Shifter's input | Male-to-female jumper, male end in the terminal |
+| Board's 2 radar pins | Radar's TX and RX, crossed | Female-to-female jumpers |
+| Board's 2 servo pins | Servo adapter's TX and RX, crossed | Female-to-female jumpers |
+| Board's speaker socket | Speaker | Its own plug |
+
+Cut the strip at 35 cm from the end with the connector, on the copper pads.
 
 ## Put it together
 
@@ -131,7 +162,9 @@ every pose for clashes and writes new print files.
 | Where the display's two mics are | `MIC_ANGLES` | Left and right of the face |
 | Servo case, ears, shaft offset | `SV_L`, `SV_W`, `SV_H`, `SV_EAR_*`, `SV_OFF` | 23.2 × 12.1 × 22.5 mm |
 | Round horn: diameter, screw circle | `HORN_D`, `HORN_HOLE_R` | 20 mm, 7 mm radius |
-| Speaker depth | `speaker()` | 5.6 mm |
+| Speaker | `speaker()` | 30 × 20 × 6.8 mm |
+| USB-C adapter and shifter | (base tray) | Shifter 25.5 × 15 × 10.2 mm; adapter not listed |
+| The board's BOOT button | (mute plunger) | Where it sits on the board's edge |
 
 ## Files
 
@@ -149,11 +182,13 @@ every pose for clashes and writes new print files.
 
 ## Not done yet
 
-- The base is drawn for a slim 6 mm speaker, but the 40 mm speakers sold in
-  India are about 20 mm deep. To redraw for one, with a sealed box behind it.
-- The mute switch has no header pin left (the radar, the servos and the light
-  use all five): wire it across the board's BOOT button (GPIO0). Check on the
-  bench.
+- The print files are not yet redrawn for the no-solder parts, and steps 2 and 8 of
+  "Put it together" change with them. Before printing:
+  - move the speaker into the head beside the board, with a small grille (its lead is
+    about 12 cm, too short to reach the base);
+  - make room in the base tray for the USB-C adapter, the shifter and the 4 WAGOs;
+  - turn the button cap into a plunger that presses the board's BOOT button (GPIO0),
+    once the button's place is measured.
 - The prints have not been test-fitted.
-- The face ring is a press fit; the mute switch has no printed holder.
+- The face ring is a press fit.
 - The cable loop round the pan servo is not modelled.
