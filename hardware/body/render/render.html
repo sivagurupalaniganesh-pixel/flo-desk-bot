@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#efece7;overflow:hidden}
+canvas{display:block}
+.lab{position:absolute;font:600 15px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2b2b2b;white-space:nowrap;
+  background:rgba(255,255,255,.86);padding:3px 8px;border-radius:6px;transform:translate(-50%,-50%)}
+svg.lines{position:absolute;left:0;top:0;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const q = new URLSearchParams(location.search);
+const view = q.get('view') || 'hero';            // hero | section | plain
+const W = +(q.get('w') || 1600), H = +(q.get('h') || 1200);
+const pan = +(q.get('pan') || 0), tilt = +(q.get('tilt') || 0);
+const eyes = q.get('eyes') || 'idle';            // idle | sale | sleepy
+const COLOURS = {
+  sage:     ['#a7bea2', '#6f8a6b'],
+  lavender: ['#bdb0da', '#8a7bb0'],
+  peach:    ['#f1bca4', '#c98d78'],
+  butter:   ['#f2e2a4', '#c3ad6c'],
+  sky:      ['#abcbe2', '#7799b4'],
+  lime:     ['#cfe27a', '#8fa64a'],
+  charcoal: ['#55585e', '#303236'],
+  cloud:    ['#ebe8e1', '#c4bfb4'],
+};
+const [bodyHex, feltHex] = COLOURS[q.get('colour') || 'sage'];
+const geo = await (await fetch('../out/geometry.json')).json();
+
+// CAD (X fwd, Y left, Z up) -> three (Y up)
+const v3 = (x, y, z) => new THREE.Vector3(x, z, -y);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#efece7');
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const key = new THREE.DirectionalLight('#ffffff', 2.2);
+key.position.copy(v3(160, 220, 420));
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -160, right: 160, top: 160, bottom: -160, near: 50, far: 900 });
+key.shadow.radius = 6;
+key.shadow.bias = -0.0004;
+scene.add(key);
+const fill = new THREE.DirectionalLight('#fff4e8', 0.6);
+fill.position.copy(v3(260, -260, 160));
+scene.add(fill);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000),
+  new THREE.MeshStandardMaterial({ color: '#efece7', roughness: 0.95 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+if (eyes === 'sale') {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const x = c.getContext('2d');
+  // the texture spans 360 mm: the strip is at r 53 mm, the donut's edge at r 58
+  const px = mm => mm / 360 * 512;
+  const g = x.createRadialGradient(256, 256, px(50), 256, 256, px(100));
+  g.addColorStop(0, 'rgba(150,215,30,0)');
+  g.addColorStop(0.12, 'rgba(150,215,30,0.62)');
+  g.addColorStop(0.45, 'rgba(150,215,30,0.22)');
+  g.addColorStop(1, 'rgba(150,215,30,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const decal = new THREE.Mesh(new THREE.PlaneGeometry(360, 360),
+    new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }));
+  decal.rotation.x = -Math.PI / 2; decal.position.y = 0.2;
+  scene.add(decal);
+}
+
+// CAD-space root and the motion groups
+const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);
+const panG = new THREE.Group(); panG.rotation.z = THREE.MathUtils.degToRad(pan); root.add(panG);
+const tiltPivot = new THREE.Group(); tiltPivot.position.set(0, 0, geo.tilt_axis_z);
+tiltPivot.rotation.y = THREE.MathUtils.degToRad(tilt); panG.add(tiltPivot);
+const bodyG = new THREE.Group(); bodyG.position.set(0, 0, -geo.tilt_axis_z); tiltPivot.add(bodyG);
+
+const cut = view === 'section' ? [new THREE.Plane(new THREE.Vector3(0, 0, 1), 0)] : [];
+function feltMaterial() {
+  return new THREE.MeshPhysicalMaterial({
+    color: feltHex, roughness: 1.0, metalness: 0, sheen: 1.0, sheenRoughness: 0.9,
+    sheenColor: new THREE.Color(feltHex).lerp(new THREE.Color('#ffffff'), 0.35), vertexColors: true,
+    clippingPlanes: cut, side: cut.length ? THREE.DoubleSide : THREE.FrontSide });
+}
+const mat = (o, clip) => new THREE.MeshPhysicalMaterial(Object.assign({ roughness: 0.62, metalness: 0,
+  clippingPlanes: clip ? cut : [], side: clip && cut.length ? THREE.DoubleSide : THREE.FrontSide }, o));
+const glow = eyes === 'sale' ? '#b8f03c' : '#ffffff';
+const PARTS = {
+  body_upper:    ['body', mat({ color: bodyHex, roughness: 0.68, clearcoat: 0.08, clearcoatRoughness: 0.6 }, true)],
+  body_cup:      ['body', mat({ color: bodyHex, roughness: 0.68, clearcoat: 0.08, clearcoatRoughness: 0.6 }, true)],
+  face_ring:     ['body', mat({ color: '#070707', roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.35, envMapIntensity: 0.35 }, true)],
+  display:       ['body', mat({ color: '#020202', roughness: 0.4, clearcoat: 0.2, clearcoatRoughness: 0.4, envMapIntensity: 0.25 }, false)],
+  display_clips: ['body', mat({ color: '#cfcfcf' }, true)],
+  button_cap:    ['body', mat({ color: '#f3f1ea', roughness: 0.4, emissive: glow, emissiveIntensity: eyes === 'sale' ? 0.5 : 0.05 }, true)],
+  yoke:          ['body', mat({ color: '#d7d7d2' }, false)],
+  tilt_horn:     ['body', mat({ color: '#e9e9e9' }, false)],
+  platform:      ['pan', mat({ color: '#e3c25a' }, false)],
+  pan_servo:     ['pan', mat({ color: '#202124', roughness: 0.45 }, false)],
+  tilt_servo:    ['pan', mat({ color: '#202124', roughness: 0.45 }, false)],
+  donut:         ['still', null],
+  plinth:        ['still', mat({ color: '#3a3b3e', roughness: 0.8 }, true)],
+  pan_horn:      ['still', mat({ color: '#e9e9e9' }, false)],
+  radar:         ['still', mat({ color: '#2f7a46', roughness: 0.5 }, false)],
+  speaker:       ['still', mat({ color: '#8d9097', roughness: 0.45, metalness: 0.2 }, false)],
+  usb_c:         ['still', mat({ color: '#b9bcc2', metalness: 0.6, roughness: 0.35 }, false)],
+  light_strip:   ['still', mat({ color: eyes === 'sale' ? '#b8f03c' : '#f5f5f5', emissive: eyes === 'sale' ? '#9bd326' : '#000000', emissiveIntensity: 0.9 }, true)],
+  servo_board:   ['still', mat({ color: '#1f5aa6', roughness: 0.5 }, true)],
+};
+const INSIDE = ['display_clips', 'yoke', 'tilt_horn', 'platform', 'pan_servo', 'tilt_servo', 'pan_horn',
+  'radar', 'speaker', 'usb_c', 'servo_board'];
+const loader = new STLLoader();
+const prefix = n => (['body_upper','body_cup','face_ring','display_clips','button_cap','yoke','platform','donut','plinth'].includes(n) ? 'print_' : 'ref_');
+await Promise.all(Object.entries(PARTS).map(async ([name, [grp, m]]) => {
+  if (view !== 'section' && INSIDE.includes(name)) return;
+  let g = await loader.loadAsync(`../out/${prefix(name)}${name}.stl`);
+  g.deleteAttribute('normal');
+  g = toCreasedNormals(g, THREE.MathUtils.degToRad(32));
+  if (name === 'donut') {
+    // felt: tiny speckle in brightness, per vertex
+    const n = g.attributes.position.count, col = new Float32Array(n * 3);
+    let s = 1234567;
+    for (let i = 0; i < n; i++) { s = (s * 16807) % 2147483647; const k = 0.93 + 0.09 * (s / 2147483647); col.set([k, k, k], i * 3); }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    m = feltMaterial();
+  }
+  const mesh = new THREE.Mesh(g, m);
+  mesh.castShadow = true; mesh.receiveShadow = true; mesh.name = name;
+  ({ body: bodyG, pan: panG, still: root })[grp].add(mesh);
+}));
+
+// the face: eyes drawn on the display glass
+function eyeCanvas() {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const x = c.getContext('2d');
+  x.fillStyle = '#000'; x.fillRect(0, 0, 512, 512);
+  const col = eyes === 'sale' ? '#c6ff4a' : '#ffffff';
+  x.shadowColor = col; x.shadowBlur = 18; x.fillStyle = col; x.strokeStyle = col;
+  if (eyes === 'sale') {          // happy arcs
+    x.lineWidth = 34; x.lineCap = 'round';
+    for (const cx of [176, 336]) { x.beginPath(); x.arc(cx, 290, 52, Math.PI * 1.12, Math.PI * 1.88); x.stroke(); }
+  } else if (eyes === 'sleepy') {
+    x.lineWidth = 26; x.lineCap = 'round';
+    for (const cx of [176, 336]) { x.beginPath(); x.arc(cx, 240, 46, Math.PI * 0.15, Math.PI * 0.85); x.stroke(); }
+  } else {
+    const pill = (cx, cy, w, h) => { x.beginPath(); x.roundRect(cx - w / 2, cy - h / 2, w, h, w / 2); x.fill(); };
+    pill(186, 262, 64, 136); pill(326, 262, 64, 136);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+{
+  const th = THREE.MathUtils.degToRad(geo.bend_deg);
+  const X = new THREE.Vector3(0, 1, 0), Y = new THREE.Vector3(-Math.cos(th), 0, Math.sin(th)), Z = new THREE.Vector3(Math.sin(th), 0, Math.cos(th));
+  const c = new THREE.Vector3(...geo.face_centre).addScaledVector(Z, -(geo.face_inset - 0.06));
+  const face = new THREE.Mesh(new THREE.CircleGeometry(geo.display_active_d / 2, 128),
+    new THREE.MeshBasicMaterial({ map: eyeCanvas(), toneMapped: false }));
+  face.matrixAutoUpdate = false;
+  face.matrix.makeBasis(X, Y, Z).setPosition(c);
+  bodyG.add(face);
+  // a faint reflection layer on the glass
+  const gl = new THREE.Mesh(new THREE.CircleGeometry(geo.display_d / 2, 128),
+    new THREE.MeshPhysicalMaterial({ color: '#000', transparent: true, opacity: 0.18, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.02 }));
+  gl.matrixAutoUpdate = false; gl.matrix.makeBasis(X, Y, Z).setPosition(c.clone().addScaledVector(Z, 0.04));
+  bodyG.add(gl);
+}
+
+const fov = +(q.get('fov') || 27);
+const camera = new THREE.PerspectiveCamera(fov, W / H, 10, 4000);
+const cp = (q.get('cam') || '300,160,175').split(',').map(Number);
+const tp = (q.get('target') || '4,0,62').split(',').map(Number);
+camera.position.copy(v3(...cp));
+camera.lookAt(v3(...tp));
+if (view === 'section') { key.position.copy(v3(120, 380, 300)); fill.position.copy(v3(-200, 300, 120)); }
+renderer.render(scene, camera);
+
+// labels for the cut-away
+if (view === 'section' && q.get('labels') !== '0') {
+  const L = [
+    ['Display 1.75"', [geo.face_centre[0], 0, geo.face_centre[2]], [70, 0, 150]],
+    ['Tilt servo', [-5.5, 0, geo.tilt_axis_z], [-95, 0, 128]],
+    ['Mute button', [-30.5, 0, 96], [-110, 0, 102]],
+    ['Pan servo', [-5.5, 0, 34], [-102, 0, 70]],
+    ['Felt donut', [-50, 0, 30], [-114, 0, 44]],
+    ['Light strip', [-53, 0, 8], [-114, 0, 18]],
+    ['USB-C', [-44, 0, 7], [-104, 0, -6]],
+    ['Speaker', [14, -30.5, 9], [-20, 0, -14]],
+    ['Magnets', [29.7, 0, 48], [92, 0, 78]],
+    ['Radar', [48.5, 0, 25], [100, 0, 30]],
+  ];
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'lines'); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  document.body.appendChild(svg);
+  const toScreen = p => { const v = v3(...p).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
+  for (const [text, at, lab] of L) {
+    const [ax, ay] = toScreen(at), [lx, ly] = toScreen(lab);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    Object.entries({ x1: ax, y1: ay, x2: lx, y2: ly, stroke: '#2b2b2b', 'stroke-width': 1.4 }).forEach(([k, v]) => line.setAttribute(k, v));
+    svg.appendChild(line);
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    Object.entries({ cx: ax, cy: ay, r: 3.2, fill: '#2b2b2b' }).forEach(([k, v]) => dot.setAttribute(k, v));
+    svg.appendChild(dot);
+    const d = document.createElement('div'); d.className = 'lab'; d.textContent = text;
+    d.style.left = lx + 'px'; d.style.top = ly + 'px'; document.body.appendChild(d);
+  }
+}
+window.READY = true;
+</script>
+</body></html>

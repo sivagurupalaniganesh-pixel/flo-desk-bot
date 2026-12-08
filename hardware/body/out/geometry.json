@@ -1,0 +1,36 @@
+{
+ "tilt_axis_z": 55.449999999999996,
+ "ball_centre_z": 50.0,
+ "tilt_max_deg": 15.0,
+ "pan_max_deg": 90.0,
+ "face_centre": [
+  14.64466094067262,
+  0.0,
+  103.35533905932738
+ ],
+ "face_normal": [
+  0.7071067811865475,
+  0.0,
+  0.7071067811865476
+ ],
+ "face_inset": 0.6,
+ "display_active_d": 44.5,
+ "display_d": 49.0,
+ "height": 128.20297827555862,
+ "base_d": 116.0,
+ "button_phi_deg": 20.0,
+ "bend_r": 50.0,
+ "bend_deg": 45.0,
+ "z_bend": 68.0,
+ "r_tube": 36.0,
+ "radar_centre": [
+  48.5,
+  0,
+  25.0
+ ],
+ "speaker_centre": [
+  0.0,
+  -30.5,
+  7.0
+ ]
+}

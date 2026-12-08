@@ -1,0 +1,12 @@
+{
+  "name": "flo-body-render",
+  "private": true,
+  "description": "Pictures of Flo's body from the CAD output",
+  "scripts": {
+    "pictures": "node shoot.cjs ../renders hero=\"view=hero&w=1600&h=1200\" section=\"view=section&w=1400&h=1050&cam=0,430,70&target=0,0,62&fov=26\""
+  },
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "three": "0.170.0"
+  }
+}
