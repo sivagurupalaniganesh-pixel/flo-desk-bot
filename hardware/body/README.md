@@ -42,27 +42,51 @@ smoother curves), 3 walls, 15% gyroid infill.
 (thickness 0.3 mm, point distance 0.4 mm). For real felt, flock it: brush on
 flock adhesive and sift on nylon flock in the same colour.
 
-## Buy: small parts
+## Buy: everything, in one go
 
-The main parts are the display board, 2 STS3032 servos, the Bus Servo
-Adapter (A) and the LD2410C radar.
+Flo has one button: mute, on the back (a tactile switch under the printed
+cap). Everything else is touch on the face, so there are no other buttons.
 
-| Part | How many | For |
-|---|---|---|
-| Neodymium magnets, 6 × 3 mm | 6 | Hold the upper body on the cup |
-| Self-tapping screws M2 × 6 | 11 | Display clips (3), pan horn to post (4), yoke to tilt horn (4) |
-| Self-tapping screws M2 × 8 | 4 | Servo ears to the platform |
-| Self-tapping screws M2.5 × 8 | 2 | Yoke to the cup |
-| Self-tapping screws M3 × 16 | 4 | Plinth to donut |
-| Steel dowel pin, 3 × 10 mm | 1 | The tilt's other side turns on it |
-| Speaker, 40 mm, 4 Ω 3 W, slim (6 mm or less) | 1 | Fires down through the plinth |
-| WS2812B strip, 5 V, 60 LEDs/m, 10 mm wide | 35 cm | Glow under the base |
-| USB-C socket board with 5.1 kΩ resistors | 1 | Power in |
-| Tactile switch, 12 × 12 mm | 1 | Mute button |
-| Silicone wire, 28 AWG, or a 10-core flexible cable | 1 m | From the base up into the head |
-| Self-adhesive rubber feet, 10 × 3 mm | 4 | Under the plinth |
-| Steel washers or a stick-on wheel weight | about 200 g | Inside the donut, so Flo never tips |
-| USB-C power adapter, 5 V 3 A | 1 | Two servos can draw 2.4 A together |
+**Main parts**
+
+| Part | Exact item | Shop | Price seen |
+|---|---|---|---|
+| Display board | Waveshare **ESP32-S3-Touch-AMOLED-1.75**: no "-B", "-G" or "1.75C" in the title; no case, no GPS | rees52 | as listed (about ₹3,800) |
+| Servos | Feetech **STS3032**, 2 | Evelta | ₹2,775 each with GST |
+| Servo adapter | Waveshare **Bus Servo Adapter (A)**, 42 × 33 mm (not the ESP32 servo driver) | ThinkRobotics | ₹500 |
+| Presence radar | Hi-Link **HLK-LD2410C** | Robosap | ₹365 + GST |
+
+**Small parts.** One cart at Robu.in; Amazon.in for anything out of stock.
+
+| Part | How many | For | About |
+|---|---|---|---|
+| USB-C power adapter, 5.1 V 3 A (the official Raspberry Pi 4 15.3 W supply) | 1 | Power; two servos can draw 2.4 A together | ₹800 |
+| USB-C socket board **with 5.1 kΩ resistors** (without them a USB-C adapter gives no power) | 2 (1 spare) | Power in, at the back | ₹100 |
+| Capacitor, 1,000 µF 16 V | 2 | Keeps the 5 V steady at the servos and the light | ₹30 |
+| Speaker, 40 mm, 4 Ω 3 W (the common kind, about 20 mm deep) | 1 | Flo's voice | ₹250 |
+| MX1.25 2-pin cable | 1 pack | Speaker to the board | ₹80 |
+| WS2812B light strip, 5 V, 60 LEDs/m, 10 mm wide, not waterproof | 1 m (35 cm used) | Glow under the base | ₹550 |
+| SN74AHCT125N chip (DIP-14) | 1 | Lifts the board's 3.3 V light signal to 5 V | ₹80 |
+| Resistor, 330 Ω | 2 | In the light's signal wire | ₹10 |
+| Small perfboard, 5 × 7 cm | 1 | Holds the chip and the 5 V joints | ₹40 |
+| Tactile switch, 12 × 12 × 7.3 mm | 5 (1 used) | Mute button | ₹40 |
+| Jumper wires, female to female, 30 cm | 1 strip of 40 | Board, radar, servo adapter | ₹120 |
+| Silicone wire, 28 AWG, or a 10-core flexible cable | 1 m | From the base up into the head | ₹150 |
+| Heat-shrink tube set | 1 | Covers the joints | ₹120 |
+| Neodymium magnets, 6 × 3 mm | 10 (6 used) | Hold the upper body on the cup | ₹250 |
+| Self-tapping screws: M2 × 6 (11), M2 × 8 (4), M2.5 × 8 (2), M3 × 16 (4) | 1 kit, plus M3 × 16 if the kit stops at 12 mm | | ₹400 |
+| Steel dowel pin, 3 × 10 mm | 1 (a small pack) | The tilt's other side turns on it | ₹150 |
+| Self-adhesive rubber feet, 10 × 3 mm | 4 | Under the plinth | ₹80 |
+| Stick-on wheel weights or steel washers | about 200 g | Inside the donut, so Flo never tips | ₹150 |
+| Super glue and hot-glue sticks | | Magnets; seals the speaker | ₹100 |
+
+**Print:** the 9 files in `out/`, at a print shop. Print after the parts
+arrive and are measured (below).
+
+**Tools,** if you don't have them: a soldering iron with solder, small
+screwdrivers, a glue gun, and a USB-C data cable for your computer.
+
+Altogether about ₹15,000–17,500 with printing.
 
 ## Put it together
 
@@ -125,8 +149,11 @@ every pose for clashes and writes new print files.
 
 ## Not done yet
 
+- The base is drawn for a slim 6 mm speaker, but the 40 mm speakers sold in
+  India are about 20 mm deep. To redraw for one, with a sealed box behind it.
+- The mute switch has no header pin left (the radar, the servos and the light
+  use all five): wire it across the board's BOOT button (GPIO0). Check on the
+  bench.
 - The prints have not been test-fitted.
 - The face ring is a press fit; the mute switch has no printed holder.
 - The cable loop round the pan servo is not modelled.
-- The speaker has no closed box behind it yet; Flo may sound thin until it
-  has one.
