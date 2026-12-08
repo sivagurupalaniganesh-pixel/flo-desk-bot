@@ -64,8 +64,9 @@ the board's own BOOT button. Everything else is touch on the face.
 | USB-C power adapter, 5.1 V 3 A (the official Raspberry Pi 4 15.3 W supply) | 1 | Power; two servos can draw 2.4 A together | Robu, about ₹800 |
 | [USB-C to screw-terminal adapter with LED](https://www.amazon.in/Terminal-Adapter-Indicator-Connector-Electronics/dp/B0H1JB6XG3) (CCTL 05, pack of 3) | 1 pack | Power in, at the back | Amazon.in |
 | [Adafruit Pixel Shifter (6066)](https://www.fabtolab.com/adafruit-6066-pixel-shifter-addressable-leds): screw terminals, 25.5 × 15 mm | 1 | Lifts the board's 3.3 V light signal to 5 V | Fab.to.Lab, ₹540 |
-| [WAGO 221-415](https://robu.in/product/wago-221-415-5-conductor-lever-connector/) lever connector, 5 ways | 4 | The 5 V and GND hub | Robu, ₹99 each |
+| [WAGO 221-415](https://robu.in/product/wago-221-415-5-conductor-lever-connector/) lever connector, 5 ways | 5 | The 5 V and GND hub, and the board's power lead | Robu, ₹99 each |
 | [Capacitor, 1,000 µF 16 V](https://robu.in/product/eky-160ell102mj16s-chemi-con-1000uf-16v-%C2%B120-plugin/) (Chemi-Con EKY-160ELL102MJ16S) | 2 (1 spare) | Keeps the 5 V steady; its legs clamp in the hub | Robu, ₹24 |
+| [Schottky diode 1N5822](https://robu.in/?p=579817), 3 A | 1 (pack of 10) | Keeps Flo's power and your computer's USB from feeding each other | Robu, ₹59 a pack |
 | [Speaker: 2030 Cavity Speaker Type B](https://evelta.com/2030-cavity-speaker-type-b-8-2w-high-quality-sound/), 8 Ω 2 W, 30 × 20 × 6.8 mm, 2-pin 1.25 mm plug | 1 | Flo's voice: sealed box built in, plugs straight into the board | Evelta, ₹153 |
 | [WS2812B light strip](https://www.electronicscomp.com/1m-ws2812b-5v-addressable-rgb-non-waterproof-led-strip-light-60leds-per-meter), 5 V, 60 LEDs/m, not waterproof | 1 m (35 cm used) | Glow under the base | ElectronicsComp, ₹620 |
 | JST-SM 3-pin pigtail, [female](https://quartzcomponents.com/products/jst-sm-3-pin-2517-2518-connector-male-female-1-pair) and [male](https://quartzcomponents.com/products/jst-sm-3-pin-connector-male) (strips vary) | 2 of each | Plugs into the strip; its bare leads go to the hub and the shifter | Quartz Components, ₹7 each |
@@ -102,8 +103,12 @@ Altogether about ₹16,000–18,000 with printing.
 
 ## Wiring, no solder
 
-Two WAGO connectors joined by a short wire make the 5 V rail; the other two make
-GND. Strip each wire 11 mm, lift the lever, push the wire in, close the lever.
+Two WAGO connectors joined by a short wire make the 5 V rail; two more make GND;
+the fifth joins the diode to the board's power lead. Strip each wire 11 mm, lift
+the lever, push the wire in, close the lever.
+
+Go by the labels printed beside the board's 8 pins: Waveshare's written pin list
+has them in a different order.
 
 | From | To | With |
 |---|---|---|
@@ -111,10 +116,12 @@ GND. Strip each wire 11 mm, lift the lever, push the wire in, close the lever.
 | 5 V and GND | Servo adapter's screw terminal | 22 AWG wire |
 | 5 V and GND | Capacitor: the striped leg to GND | Its own legs, at least 12 mm |
 | 5 V and GND | Light strip | JST-SM pigtail; its data lead goes to the shifter's output |
-| 5 V and GND | Shifter's power terminals, radar's VCC and GND, board's 5V and GND | Male-to-female jumpers, male end cut off; the board's go up the post |
-| Board's light pin | Shifter's input | Male-to-female jumper, male end in the terminal |
-| Board's 2 radar pins | Radar's TX and RX, crossed | Female-to-female jumpers |
-| Board's 2 servo pins | Servo adapter's TX and RX, crossed | Female-to-female jumpers |
+| 5 V and GND | Shifter's power terminals, radar's VCC and GND, board's GND | Male-to-female jumpers, male end cut off; the board's goes up the post |
+| 5 V | Diode's plain end; its striped end goes in the fifth WAGO | Its own legs |
+| Fifth WAGO | Board's VBUS | Male-to-female jumper, male end cut off, up the post |
+| Board's IO16 | Shifter's input | Male-to-female jumper, male end in the terminal |
+| Board's TXD and RXD | Radar's RX and TX, in that order | Female-to-female jumpers |
+| Board's IO17 and IO18 | Servo adapter's RX and TX, in that order | Female-to-female jumpers |
 | Board's speaker socket | Speaker | Its own plug |
 
 Cut the strip at 35 cm from the end with the connector, on the copper pads.
@@ -186,9 +193,20 @@ every pose for clashes and writes new print files.
   "Put it together" change with them. Before printing:
   - move the speaker into the head beside the board, with a small grille (its lead is
     about 12 cm, too short to reach the base);
-  - make room in the base tray for the USB-C adapter, the shifter and the 4 WAGOs;
+  - make room in the base tray for the USB-C adapter, the shifter and the 5 WAGOs;
   - turn the button cap into a plunger that presses the board's BOOT button (GPIO0),
     once the button's place is measured.
 - The prints have not been test-fitted.
 - The face ring is a press fit.
 - The cable loop round the pan servo is not modelled.
+
+## For the firmware
+
+- Radar: set its range to about 1.5 m and count only someone nearer than 1.2 m as
+  you, so people walking past don't keep Flo talking. Tune it at the desk.
+- Screen: an AMOLED can burn in. Move the face slowly by about 30 px, dim it in
+  quiet hours, and turn it off when nobody has been there for a while; a sale
+  still shows its card.
+- Servos: each can draw 1.2 A when stalled, so set a torque limit.
+- The radar uses the board's TXD and RXD, so the console moves to USB.
+- Load the firmware once before closing the head; later updates come over Wi-Fi.
